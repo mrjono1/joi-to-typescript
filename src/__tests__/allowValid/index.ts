@@ -46,12 +46,29 @@ export interface TestSchema {
   blank?: string;
   normalList?: 'red' | 'green' | 'blue';
   normalRequiredList: 'red' | 'green' | 'blue';
-  numbers?: 1 | 2 | 3 | 4 | 5;
+  numbers?: number | 1 | 2 | 3 | 4 | 5;
   nullNumber?: number | null;
   /**
    * This is date
    */
   date?: Date | null;
+}`);
+  });
+
+  test('keeps the number type unless the allowed values are exclusive', () => {
+    const schema = Joi.object({
+      uptime: Joi.number().positive().allow(0),
+      threshold: Joi.number().allow('auto', null),
+      onlyZero: Joi.number().allow(0).only(),
+      validZero: Joi.number().valid(0)
+    }).meta({ className: 'Job' });
+
+    const result = convertSchema({ sortPropertiesByName: false }, schema);
+    expect(result?.content).toBe(`export interface Job {
+  uptime?: number | 0;
+  threshold?: number | 'auto' | null;
+  onlyZero?: 0;
+  validZero?: 0;
 }`);
   });
 

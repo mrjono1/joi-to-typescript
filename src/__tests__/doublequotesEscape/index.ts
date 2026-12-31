@@ -48,7 +48,7 @@ export type NullName = string | null;
 
 export type NullNumber = number | null;
 
-export type Numbers = 1 | 2 | 3 | 4 | 5;
+export type Numbers = number | 1 | 2 | 3 | 4 | 5;
 `);
   });
 
@@ -96,7 +96,7 @@ export type NullName = string | null;
 
 export type NullNumber = number | null;
 
-export type Numbers = 1 | 2 | 3 | 4 | 5;
+export type Numbers = number | 1 | 2 | 3 | 4 | 5;
 `);
   });
 
@@ -144,7 +144,7 @@ export type NullName = string | null;
 
 export type NullNumber = number | null;
 
-export type Numbers = 1 | 2 | 3 | 4 | 5;
+export type Numbers = number | 1 | 2 | 3 | 4 | 5;
 `);
   });
 });

@@ -299,7 +299,8 @@ export interface Settings {
 - `.description('What this interface is for')` - jsdoc
 - `.optional()` - optional properties `?`
 - `.required()` - required properties
-- `.valid(['red', 'green', 'blue'])` - enumerations - `allow` can be used for enumerations but `valid` works better see `_tests_/allow/allow.ts` for more information
+- `.valid('red', 'green', 'blue')` - enumerations
+- `.number().allow(0)` keeps `number` in the union. Use `.number().valid(0, 1)` or `.number().allow(0, 1).only()` for `0 | 1`.
 - `.allow('')` - will be ignored on a string
 - `.allow(null)` - will add as an optional type eg `string | null`
 - `.array()`, `.object()`, `.string()`, `.number()`, `.boolean()` - standard Joi schemas

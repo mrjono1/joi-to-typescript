@@ -511,7 +511,7 @@ function parseBasicSchema(details: BasicDescribe, settings: Settings, rootSchema
   if (values.length !== 0) {
     const allowedValues = createAllowTypes(details, settings);
 
-    if (values[0] === null && !details.flags?.only) {
+    if (!details.flags?.only && (joiType === 'number' || values[0] === null)) {
       allowedValues.unshift(makeTypeContentChild({ content }));
     }
     return makeTypeContentRoot({ joinOperation: 'union', children: allowedValues, interfaceOrTypeName, jsDoc });
