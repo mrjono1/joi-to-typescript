@@ -1,4 +1,4 @@
-import { Describe } from 'joiDescribeTypes';
+import { Describe } from './joiDescribeTypes';
 
 /**
  * Applies the mapper over each element in the list.
