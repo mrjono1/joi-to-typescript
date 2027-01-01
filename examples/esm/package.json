@@ -6,7 +6,7 @@
     "types": "node --experimental-modules --es-module-specifier-resolution=node --loader ts-node/esm scripts/types.ts"
   },
   "dependencies": {
-    "joi": "^17.6.0"
+    "joi": "^17.13.9"
   },
   "devDependencies": {
     "@types/node": "^17.0.13",
