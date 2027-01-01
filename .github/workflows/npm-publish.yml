@@ -29,6 +29,6 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{secrets.npm_token}}
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run build && npm stage publish
+      - run: pnpm pub
         env:
           NODE_AUTH_TOKEN: ${{secrets.npm_token}}
