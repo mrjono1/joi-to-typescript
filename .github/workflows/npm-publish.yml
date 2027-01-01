@@ -1,4 +1,4 @@
-# This workflow runs checks and stages the npm package when a release is created.
+# This workflow runs checks and publishes the npm package when a release is created.
 # For more information see: https://help.github.com/actions/language-and-framework-guides/publishing-nodejs-packages
 
 name: Node.js Package
@@ -22,13 +22,11 @@ jobs:
   publish-npm:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v7
       - uses: jdx/mise-action@v4
-      - run: echo "//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}" >> .npmrc
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.npm_token}}
       - run: pnpm install --frozen-lockfile
       - run: pnpm pub
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.npm_token}}
