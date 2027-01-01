@@ -72,6 +72,25 @@ export interface TestSchema {
 }`);
   });
 
+  test('keeps null that is allowed on a reused type with `valid()`', () => {
+    const status = Joi.string().valid('on', 'off').meta({ className: 'Status' });
+    const schema = Joi.object({
+      now: status.required(),
+      previous: status.allow(null).required(),
+      history: Joi.array().items(status.allow(null)).required(),
+      never: status.allow(null).forbidden()
+    }).meta({ className: 'Device' });
+
+    const result = convertSchema({ sortPropertiesByName: false }, schema);
+    expect(result?.content).toBe(`export interface Device {
+  now: Status;
+  previous: Status | null;
+  history: (Status | null)[];
+  never?: undefined;
+}`);
+    expect(schema.validate({ now: 'on', previous: null, history: ['off', null] }).error).toBeUndefined();
+  });
+
   test('test an invalid variation of `allow()`', () => {
     expect(() => {
       const invalidSchema = Joi.object({
