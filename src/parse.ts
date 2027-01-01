@@ -412,7 +412,8 @@ export function parseSchema(
   if (interfaceOrTypeName && useLabels && !ignoreLabels.includes(interfaceOrTypeName)) {
     // skip parsing and just reference the label since we assumed we parsed the schema that the label references
     // TODO: do we want to use the labels description if we reference it?
-    let allowedValues = createAllowTypes(details, settings);
+    // A forbidden field has the type name undefined and allows nothing else.
+    let allowedValues = details.flags?.presence === 'forbidden' ? [] : createAllowTypes(details, settings);
 
     const child = makeTypeContentChild({
       content: interfaceOrTypeName,
@@ -427,7 +428,8 @@ export function parseSchema(
       if (!details.flags?.only) {
         allowedValues.unshift(child);
       } else {
-        allowedValues = [child];
+        // The referenced type has the valid() values, but null may have been allowed only here, on a reused schema.
+        allowedValues = [child, ...(details.allow?.includes(null) ? [makeTypeContentChild({ content: 'null' })] : [])];
       }
 
       return makeTypeContentRoot({
