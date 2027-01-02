@@ -58,7 +58,7 @@ yarn add joi
 
 #### Example Project
 
-Explore the [Example Projects](https://github.com/mrjono1/joi-to-typescript/tree/master/examples) for recommended setup, execute `pnpm types` to run each one.
+Explore the [ESM example project](https://github.com/mrjono1/joi-to-typescript/tree/master/examples/esm) for recommended setup; execute `pnpm types` to run it.
 
 #### Example Schema
 
