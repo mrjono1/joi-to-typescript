@@ -69,14 +69,14 @@ describe('Test behaviour for optional fields with supplied defaults', function (
   arr: number[];
   arr2: string[];
   bool: boolean;
-  boolOptional?: boolean;
+  boolOptional: boolean;
   num: number;
-  numOptional?: number;
+  numOptional: number;
   obj: {
     val?: string;
   };
   str: string;
-  strOptional?: string;
+  strOptional: string;
   strWithSpecialChars: string;
 }`);
   });
@@ -121,15 +121,25 @@ describe('Test behaviour for optional fields with supplied defaults', function (
   arr: [1,2,3] | number[];
   arr2: ["X","Y","Z"] | string[];
   bool: true | boolean;
-  boolOptional?: true | boolean;
+  boolOptional: true | boolean;
   num: 1 | number;
-  numOptional?: 1 | number;
+  numOptional: 1 | number;
   obj: {"val":"Test"} | {
     val?: string;
   };
   str: "Test" | string;
-  strOptional?: "Test" | string;
+  strOptional: "Test" | string;
   strWithSpecialChars: "Test\\\\World$Hello🚀Hey\\nYay" | string;
+}`);
+  });
+  it('treats explicitly optional defaulted fields as required', function () {
+    const schema = Joi.object({
+      foo: Joi.number().integer().positive().default(60000).optional()
+    }).meta({ className: 'Test' });
+    const converted = convertSchema({ supplyDefaultsInType: true, treatDefaultedOptionalAsRequired: true }, schema);
+    expect(converted).toBeDefined();
+    expect(converted?.content).toEqual(`export interface Test {
+  foo: 60000 | number;
 }`);
   });
   it('Test defaults when using the empty default constructor', function () {

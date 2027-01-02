@@ -67,10 +67,7 @@ function getCommonDetails(
   const disableJsDoc = getDisableDescription(details);
 
   let required;
-  if (
-    presence === 'required' ||
-    (settings.treatDefaultedOptionalAsRequired && presence !== 'optional' && value !== undefined)
-  ) {
+  if (presence === 'required' || (settings.treatDefaultedOptionalAsRequired && value !== undefined)) {
     required = true;
   } else if (presence === 'optional') {
     required = false;
