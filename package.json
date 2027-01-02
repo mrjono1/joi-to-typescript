@@ -1,7 +1,7 @@
 {
   "name": "joi-to-typescript",
   "description": "Convert Joi Schemas to TypeScript interfaces",
-  "version": "5.1.0",
+  "version": "6.0.0",
   "author": "Jono Clarnette",
   "keywords": [
     "joi",
@@ -11,6 +11,7 @@
     "interface"
   ],
   "license": "MIT",
+  "type": "module",
   "repository": {
     "url": "https://github.com/mrjono1/joi-to-typescript",
     "type": "git"
@@ -19,18 +20,19 @@
   "bugs": {
     "url": "https://github.com/mrjono1/joi-to-typescript/issues"
   },
-  "main": "./dist/main/index.js",
+  "main": "./dist/module/index.js",
   "module": "./dist/module/index.js",
   "typings": "./dist/types/index.d.ts",
   "exports": {
-    "import": "./dist/module/index.js",
-    "require": "./dist/main/index.js"
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/module/index.js"
+    }
   },
   "scripts": {
-    "build:esm": "tsc --module es2020 --outDir ./dist/module",
-    "build:cjs": "tsc --module commonjs --outDir ./dist/main",
+    "build:esm": "tsc --module NodeNext --moduleResolution NodeNext --outDir ./dist/module",
     "build:dts": "tsc --declaration --emitDeclarationOnly --outDir ./dist/types",
-    "build": "pnpm run build:esm && pnpm run build:cjs && pnpm run build:dts",
+    "build": "pnpm run build:esm && pnpm run build:dts",
     "format": "oxfmt --write \"src/**/*.ts\"",
     "format:check": "oxfmt --check \"src/**/*.ts\"",
     "lint": "oxlint src",

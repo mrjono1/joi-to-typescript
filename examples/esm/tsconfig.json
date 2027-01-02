@@ -2,7 +2,12 @@
   "compilerOptions": {
     "module": "ESNext",
     "esModuleInterop": true,
-    "moduleResolution": "node"
+    "moduleResolution": "node",
+    "skipLibCheck": true,
+    "types": ["node"]
   },
-  "include": ["src"]
+  "include": ["scripts/**/*.ts", "src/**/*.ts"],
+  "ts-node": {
+    "experimentalSpecifierResolution": "node"
+  }
 }
