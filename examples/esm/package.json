@@ -3,7 +3,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "types": "node --experimental-modules --es-module-specifier-resolution=node --loader ts-node/esm scripts/types.ts"
+    "types": "node --loader ts-node/esm scripts/types.ts"
   },
   "dependencies": {
     "joi": "^17.13.9"

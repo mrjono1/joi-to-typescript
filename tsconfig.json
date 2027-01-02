@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "target": "ES2019",
-    "module": "commonjs",
+    "module": "NodeNext",
     "declaration": true,
     "outDir": "./dist",
     "rootDir": "./src",
@@ -12,7 +12,7 @@
     "esModuleInterop": true,
     "strict": true,
     "ignoreDeprecations": "6.0",
-    "moduleResolution": "bundler",
+    "moduleResolution": "NodeNext",
     "types": ["node"]
   },
   "include": ["src"],
